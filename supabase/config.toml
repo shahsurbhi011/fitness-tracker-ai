@@ -1,0 +1,32 @@
+# Supabase project configuration (scaffolding only).
+#
+# Bootstrap (Packet 001) establishes the directory structure for Supabase. No
+# database schema, migrations, authentication, or Row Level Security are defined
+# yet — those are introduced in later packets (per ADR-004 / ADR-002).
+
+project_id = "fitness-tracker-ai"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public"]
+extra_search_path = ["public"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 15
+
+[studio]
+enabled = true
+port = 54323
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+
+[storage]
+enabled = true
+
+[realtime]
+enabled = true

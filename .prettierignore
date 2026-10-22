@@ -1,0 +1,9 @@
+node_modules
+dist
+.next
+.expo
+.turbo
+out
+web-build
+pnpm-lock.yaml
+coverage
