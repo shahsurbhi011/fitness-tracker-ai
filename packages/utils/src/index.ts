@@ -13,6 +13,6 @@ export function success<TData>(data: TData, meta: ApiMeta = {}): ApiSuccess<TDat
 }
 
 /** Build a failed API response envelope. */
-export function failure(code: ApiErrorCode, message: string): ApiError {
-  return { success: false, error: { code, message } };
+export function failure(code: ApiErrorCode, message: string, meta: ApiMeta = {}): ApiError {
+  return { success: false, error: { code, message }, meta };
 }

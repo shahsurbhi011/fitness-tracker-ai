@@ -12,6 +12,7 @@
     "lint": "eslint ."
   },
   "dependencies": {
+    "@fitness/config": "workspace:*",
     "zod": "^3.24.1"
   },
   "devDependencies": {

@@ -27,16 +27,56 @@ The platform will combine:
 
 ## Current Status
 
-**Milestone 0 – Foundation**
+**Web MVP in progress (Web-First strategy).** Implemented packets:
 
-- ✅ Project Constitution
-- ⏳ Product Vision
-- ⏳ System Architecture
-- ⏳ Design System
-- ⏳ Database Design
-- ⏳ AI Prompt Guide
+- ✅ Packet 001 — Monorepo bootstrap
+- ✅ Packet 002 — Identity & Access Management (auth)
+- ✅ Packet 003 — Fitness Assessment
+- ✅ Packet 004 — Workout Engine (data → deterministic engine/API → web UI → hardening)
 
-No application code has been written yet. The current focus is creating production-grade engineering documentation.
+Mobile (Expo) is bootstrapped and kept compilable but deferred until the Web MVP is production-ready.
+
+---
+
+## Local Development
+
+Prerequisites: Node ≥ 20, pnpm, Docker (for local Supabase).
+
+```bash
+pnpm install
+npx supabase start                 # local Postgres/Auth (Docker)
+npx supabase db reset              # apply migrations 0001–0004 (+ reference seed)
+bash scripts/gen-types.sh          # regenerate packages/types/src/database.ts
+
+# Web app env — copy the example and fill from `npx supabase status`
+cp apps/web/.env.example apps/web/.env.local
+# set NEXT_PUBLIC_SUPABASE_URL + NEXT_PUBLIC_SUPABASE_ANON_KEY
+
+pnpm --filter web dev              # http://localhost:3000
+```
+
+Verification:
+
+```bash
+pnpm lint        # ESLint (incl. jsx-a11y + engine determinism guard)
+pnpm typecheck   # tsc --noEmit (all workspaces)
+pnpm test        # Vitest (unit + component)
+pnpm build       # Next production build
+pnpm --filter web test:e2e   # Playwright (Chromium + WebKit; requires the stack up)
+```
+
+### Web Routes
+
+| Route                                              | Auth     | Purpose                                         |
+| -------------------------------------------------- | -------- | ----------------------------------------------- |
+| `/`, `/login`, `/register`, `/reset-password`      | public   | Auth                                            |
+| `/dashboard`                                       | required | Account overview                                |
+| `/assessment`, `/assessment/history`               | required | Fitness assessment wizard + history             |
+| `/workouts`                                        | required | Workout dashboard (plan summary + current week) |
+| `/workouts/plan`                                   | required | Full 4-week program                             |
+| `/workouts/sessions/[id]`                          | required | Session detail + completion                     |
+| `/workouts/history`, `/workouts/history/[version]` | required | Plan version history (read-only)                |
+| `/profile`                                         | required | Profile settings                                |
 
 ---
 

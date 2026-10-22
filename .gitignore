@@ -32,6 +32,9 @@ supabase/.temp/
 
 # Testing / coverage
 coverage/
+test-results/
+playwright-report/
+apps/web/e2e/.auth/
 
 # Logs
 *.log

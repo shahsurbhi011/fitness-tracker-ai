@@ -126,7 +126,9 @@ Every packet must pass:
 - pnpm install
 - pnpm lint
 - pnpm typecheck
+- pnpm test (Vitest — unit + component)
 - pnpm build
+- pnpm --filter web test:e2e (Playwright — for web UI packets; Chromium + WebKit, with the local stack running)
 
 Run any packet-specific verification steps before completion.
 
@@ -178,6 +180,18 @@ Architecture changes require:
 - Updated ADR
 - Updated specification (if applicable)
 - Explicit approval before implementation
+
+---
+
+# 15. Implementation Sequencing
+
+Effective 2026-07-01, the project follows a **Web-First** sequence (product vision, architecture, technology stack, and shared backend unchanged):
+
+1. Shared packages → 2. Backend APIs → 3. Web application → 4. Web testing & production validation → 5. Mobile application.
+
+Implement future packets (004+) for the **Web platform only** unless explicitly instructed. Mobile is deferred until the Web MVP is production-ready: do not add mobile features, do not delete existing mobile code, and keep the Expo app compilable. Shared packages (types, validation, utils, config, API contracts) continue to serve both platforms.
+
+Authoritative decision: `docs/project-history/IMPLEMENTATION_STRATEGY_UPDATE_001.md`.
 
 ---
 

@@ -22,6 +22,8 @@ The objective is to build a production-ready platform for Web, Android, and iOS.
 
 Current Milestone:
 
+**Web MVP (Web-First).** Implemented packets: 001 Bootstrap, 002 IAM, 003 Fitness Assessment, 004 Workout Engine (data → deterministic engine/API → web UI → Phase 4 hardening: a11y, security headers, Playwright E2E). Mobile deferred. Next candidate: Packet 005 (Nutrition) — not started.
+
 **Engineering Foundation**
 
 Completed Specifications:
@@ -38,6 +40,29 @@ Completed Specifications:
 - AI Architecture
 
 Do not implement features outside the current milestone unless explicitly instructed.
+
+---
+
+# Implementation Strategy (Web-First)
+
+Effective 2026-07-01, the project follows a **Web-First** implementation sequence. Product vision (Web + Mobile), architecture, technology stack, and the shared backend are unchanged — only the build order changed.
+
+Implementation order:
+
+1. Shared packages
+2. Backend APIs
+3. Web application
+4. Web testing & production validation
+5. Mobile application
+
+Rules for AI coding assistants:
+
+- Implement all future packets (004+) for the **Web platform only** unless explicitly instructed otherwise.
+- Mobile implementation is deferred until the Web MVP is production-ready; do not add new mobile features.
+- Do not delete existing mobile code; keep the Expo app bootstrapped and compilable where practical.
+- Continue maintaining shared types, validation, utils, config, and API contracts (consumed by both platforms).
+
+Authoritative decision record: `docs/project-history/IMPLEMENTATION_STRATEGY_UPDATE_001.md`.
 
 ---
 

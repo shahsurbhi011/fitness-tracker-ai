@@ -7,7 +7,7 @@ on:
 
 jobs:
   verify:
-    name: Lint, Typecheck, Build
+    name: Lint, Typecheck, Test, Build
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -31,5 +31,46 @@ jobs:
       - name: Typecheck
         run: pnpm typecheck
 
+      - name: Test (unit + component)
+        run: pnpm test
+
       - name: Build
         run: pnpm build
+
+  # End-to-end (Playwright, Chromium + WebKit) against the local Supabase stack.
+  # Kept as a separate job because it needs Docker + browser binaries.
+  e2e:
+    name: Playwright E2E
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Start local Supabase
+        run: npx supabase start
+
+      - name: Apply migrations
+        run: npx supabase db reset --no-seed || npx supabase db reset
+
+      - name: Install Playwright browsers
+        run: pnpm --filter web exec playwright install --with-deps chromium webkit
+
+      - name: Run E2E
+        run: pnpm --filter web test:e2e
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+          # anon key is read from `supabase status` in real runs; provided via repo secrets in CI
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          NEXT_PUBLIC_API_BASE_URL: http://localhost:3000

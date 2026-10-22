@@ -19,3 +19,22 @@ export const DEFAULT_PAGE_SIZE = 20;
 
 /** Maximum pagination page size (06_API_Architecture.md §8). */
 export const MAX_PAGE_SIZE = 100;
+
+// --- Identity & Access Management (Packet 002) ------------------------------
+
+/** Minimum password length (05_Authentication_Architecture.md §7; Packet 002 §9.4-J). */
+export const PASSWORD_MIN_LENGTH = 12;
+
+/** Maximum display name length (Packet 002 §9.4-L). */
+export const DISPLAY_NAME_MAX_LENGTH = 80;
+
+/** Maximum avatar URL length (Packet 002 §9.4-L). */
+export const AVATAR_URL_MAX_LENGTH = 2048;
+
+// --- Fitness Assessment (Packet 003) ----------------------------------------
+
+export * from './assessment';
+
+// --- Workout Engine (Packet 004) --------------------------------------------
+
+export * from './workout';

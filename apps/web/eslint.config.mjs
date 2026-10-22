@@ -11,8 +11,39 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const compat = new FlatCompat({ baseDirectory: __dirname });
 
 const config = [
-  ...compat.extends('next/core-web-vitals', 'next/typescript'),
+  ...compat.extends('next/core-web-vitals', 'next/typescript', 'plugin:jsx-a11y/recommended'),
   prettier,
+  {
+    // Determinism guard (Packet 004 §16.2): rule engines must be pure — no
+    // wall-clock, no randomness. Enforced mechanically, not by convention.
+    files: ['src/server/workout/engines/**/*.ts'],
+    rules: {
+      'no-restricted-globals': [
+        'error',
+        { name: 'Date', message: 'Rule engines must be deterministic — no wall-clock (Date).' },
+      ],
+      'no-restricted-properties': [
+        'error',
+        {
+          object: 'Math',
+          property: 'random',
+          message: 'Rule engines must be deterministic — no Math.random().',
+        },
+        {
+          object: 'Date',
+          property: 'now',
+          message: 'Rule engines must be deterministic — no Date.now().',
+        },
+      ],
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: "NewExpression[callee.name='Date']",
+          message: 'Rule engines must be deterministic — no new Date().',
+        },
+      ],
+    },
+  },
   {
     ignores: ['.next/**', 'next-env.d.ts'],
   },
